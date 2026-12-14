@@ -20,9 +20,9 @@ Các phép tính dùng bảng giá trong [common/pricing.py](common/pricing.py) 
 
 ## Bài 2 · Visibility & attribution
 
-1. 
-2. 
-3. 
+1. Trong [báo cáo prod](showback.md), **acme** đứng đầu với 0,1320 USD (40,8%), tiếp theo là lawfirm với 0,1160 USD. Dữ liệu chỉ gồm ngày 01/12/2026. Khoản chưa rõ tenant của `req-012` là 0,0270 USD (8,3%). Nếu khoản này thuộc lawfirm, tổng của họ sẽ là 0,1430 USD và thứ hạng đảo chiều. Cần đối soát trước khi kết luận cho cả tháng.
+2. Gateway lấy `user_id` từ phiên xác thực, `feature` từ tuyến xử lý và `model` từ quyết định định tuyến cuối cùng. Tác vụ nền dùng ID tài khoản dịch vụ. Chỉ từ chối trước khi gọi model nếu vẫn thiếu một trong ba trường. Hiện `req-007` và `req-008` thiếu tag bắt buộc, chiếm 0,01875/0,32375 = **5,8%** chi phí prod. Cả hai đều xác định được tenant.
+3. Em chọn **showback** để các nhóm kiểm tra số liệu trước khi tính tiền. Rủi ro là các nhóm chưa chịu chi phí trực tiếp có thể bỏ qua cảnh báo. Mỗi tenant nên có người phụ trách rà soát ngân sách hằng tuần.
 
 ## Bài 3 · Routing & cascade theo Pareto
 
