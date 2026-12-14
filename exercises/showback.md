@@ -1,11 +1,18 @@
 # Báo cáo chi phí theo tenant và tính năng
 
-## Request thiếu tag bắt buộc
+Hai bảng phân bổ cùng một khoản chi phí của các yêu cầu có nhãn `env:prod`.
+Mỗi yêu cầu xuất hiện trong cả hai bảng nên không cộng hai dòng tổng.
 
-- [THIẾU TAG] req-007: user_id
-- [THIẾU TAG] req-008: feature
+## Yêu cầu thiếu trường bắt buộc
 
-## Showback theo tenant (chỉ prod)
+- `req-007` thiếu `user_id`.
+- `req-008` thiếu `feature`.
+
+Các yêu cầu thiếu trường bắt buộc chiếm 5,8% tổng chi phí trong môi trường `prod`.
+Nhóm `(untagged)` ở bảng đầu gồm các yêu cầu chưa xác định được tenant.
+Ở bảng sau, nhóm này gồm các yêu cầu chưa xác định được tính năng.
+
+## Chi phí theo đơn vị sử dụng (tenant)
 
 | tenant | Cost (USD) | Share |
 |---|---:|---:|
@@ -15,7 +22,7 @@
 | (untagged) | $0.0270 | 8.3% |
 | **Tổng** | **$0.3237** | **100%** |
 
-## Showback theo feature (chỉ prod)
+## Chi phí theo tính năng
 
 | feature | Cost (USD) | Share |
 |---|---:|---:|
@@ -25,5 +32,3 @@
 | (untagged) | $0.0180 | 5.6% |
 | faq_bot | $0.0037 | 1.2% |
 | **Tổng** | **$0.3237** | **100%** |
-
-Tỉ lệ spend prod thiếu tag bắt buộc: 5.8%

@@ -1,11 +1,12 @@
 # Ngày 27 · FinOps: Unit economics cho AI agent
 
-AI20K in Action - VinUniversity
+AI20K in Action · VinUniversity
 
-Repo này gồm hai phần:
+[Bài làm và kết quả của 7 bài tập](exercises/ANSWERS.md)
 
-- **Code mẫu** ở thư mục gốc: ba script minh hoạ các kỹ thuật trong bài giảng.
-- **Bài tập** trong `exercises/`: bảy bài có chỗ `TODO` cần điền, kèm test tự chấm.
+Bảy bài tập chạy ngoại tuyến và không cần khóa API. Chương trình dùng tên Sonnet và Haiku để tra [đơn giá trong đề](exercises/common/pricing.py), sau đó tính chi phí theo số token. Tỷ lệ giải quyết ticket lấy từ các kịch bản giả lập. Các phép tính này không gọi API Claude.
+
+Thư mục gốc có ba chương trình minh họa. Chỉ chương trình mẫu `semantic_cache.py` gọi Gemini và cần biến môi trường `GEMINI_API_KEY`.
 
 ## Cấu trúc
 

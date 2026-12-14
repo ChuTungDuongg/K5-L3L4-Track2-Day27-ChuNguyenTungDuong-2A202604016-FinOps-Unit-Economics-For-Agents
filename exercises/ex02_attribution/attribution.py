@@ -141,14 +141,19 @@ def untagged_share(logs: list[dict], only_prod: bool = True) -> float:
 if __name__ == "__main__":
     logs = load_spend_logs()
     print("# Báo cáo chi phí theo tenant và tính năng\n")
-    print("## Request thiếu tag bắt buộc\n")
+    print("Hai bảng phân bổ cùng một khoản chi phí của các yêu cầu có nhãn `env:prod`.")
+    print("Mỗi yêu cầu xuất hiện trong cả hai bảng nên không cộng hai dòng tổng.\n")
+    print("## Yêu cầu thiếu trường bắt buộc\n")
     for lg in logs:
         missing = missing_required_tags(lg)
         if missing:
-            print(f"- [THIẾU TAG] {lg['request_id']}: {', '.join(missing)}")
+            print(f"- `{lg['request_id']}` thiếu `{', '.join(missing)}`.")
+    share = f"{untagged_share(logs):.1%}".replace(".", ",")
+    print(f"\nCác yêu cầu thiếu trường bắt buộc chiếm {share} tổng chi phí trong môi trường `prod`.")
+    print("Nhóm `(untagged)` ở bảng đầu gồm các yêu cầu chưa xác định được tenant.")
+    print("Ở bảng sau, nhóm này gồm các yêu cầu chưa xác định được tính năng.")
     rows = [to_focus_row(lg) for lg in logs]
-    print("\n## Showback theo tenant (chỉ prod)\n")
+    print("\n## Chi phí theo đơn vị sử dụng (tenant)\n")
     print(showback_markdown(rows, by="tenant"))
-    print("\n## Showback theo feature (chỉ prod)\n")
+    print("\n## Chi phí theo tính năng\n")
     print(showback_markdown(rows, by="feature"))
-    print(f"\nTỉ lệ spend prod thiếu tag bắt buộc: {untagged_share(logs):.1%}")
