@@ -35,10 +35,10 @@ Các phép tính dùng bảng giá trong [common/pricing.py](common/pricing.py) 
 
 ## Bài 4 · Prompt caching
 
-1. 
-2. 
-3. 
-4. (tuỳ chọn)
+1. Với Sonnet, tỷ lệ trúng cache hòa vốn là **20,83% cho 5 phút** và **51,28% cho 1 giờ**, tính theo `(write − 1) / (write − read)`. TTL dài đáng tiền nếu nhiều lượt tái sử dụng đến sau 5 phút và phần tiết kiệm bù được phí ghi cao hơn. Ví dụ, khi TTL 5 phút đạt 80%, TTL 1 giờ cần đạt **trên 87,69%** mới rẻ hơn.
+2. Đặt mã đơn trước làm đổi khóa cache ngay khi mã thay đổi. Trong 10 lượt mô phỏng, chỉ A1 và B2 lặp lại nên trúng **2/10**, so với **9/10** khi 8.000 token cố định đứng trước. Mỗi lần trượt vẫn phải ghi prefix mới với giá gấp 1,25 lần giá input ở TTL 5 phút.
+3. Với tỷ lệ trúng 80%, chi phí giảm từ 0,02140 xuống 0,01004 USD/lượt, tương ứng từ 64.200 xuống 30.120 USD/tháng ở 100.000 lượt/ngày trong 30 ngày. Riêng 500 token đầu ra tốn 0,005 USD (**49,8%**). Em sẽ rút gọn mẫu trả lời và giới hạn độ dài theo tác vụ, rồi đo lại tỷ lệ giải quyết để tránh bỏ sót thông tin.
+4. [Đo bằng llama.cpp](ex04_prompt_caching/benchmark_prefix.py) trên CPU với SmolLM2-135M-Instruct Q4_K_M, 6 luồng, 3 vòng × 10 mã đơn mỗi cách sắp xếp. [Kết quả từng lượt](prefix_benchmark.csv) cho thấy khi đặt phần ổn định trước, **27/30** lượt dùng lại ít nhất 1.024 token và TTFT trung vị là **75,31 ms**. Đặt mã đơn trước cho **0/30** lượt và **3.843,22 ms**. KV cache trong phép đo chỉ giữ chuỗi liền trước nên A1, B2 lặp cách quãng không trúng. TTFT tính từ lúc đưa token vào model đã khởi động đến khi nhận token đầu tiên.
 
 ## Bài 5 · Semantic-cache trap
 
