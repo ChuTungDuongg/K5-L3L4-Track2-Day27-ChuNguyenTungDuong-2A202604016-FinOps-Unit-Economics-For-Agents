@@ -49,10 +49,10 @@ Các phép tính dùng bảng giá trong [common/pricing.py](common/pricing.py) 
 
 ## Bài 6 · Log sampling
 
-1. 
-2. 
-3. 
-4. 
+1. [Kết quả chạy](sampling.txt) với 5.000 trace (seed 7) cho thấy số log giảm từ 50.000 xuống **8.538**, tương đương **5,86 lần**. Riêng 567 trace bắt buộc giữ đã chiếm 5.670 log, vượt cả mức 5.000 log nếu muốn giảm 10 lần. Chính sách giữ đủ **98/98 ERROR**. Với 1 triệu log mỗi ngày, mỗi log 4 KB, chi phí ước tính giảm từ 2,10 xuống 0,36 USD/ngày.
+2. Một giá trị `bucket(trace_id)` giữ các bước cùng cấp độ của một trace đi cùng nhau. Dưới 1% thì giữ cả INFO và DEBUG, từ 1% đến dưới 10% chỉ giữ INFO. Lấy mẫu độc lập từng dòng có thể giữ kết quả gọi công cụ nhưng mất bước dẫn đến kết quả đó.
+3. Lúc bắt đầu request chưa biết tổng thời gian hay chi phí cuối cùng. Head sampling có thể bỏ một trace ban đầu bình thường nhưng sau đó thử lại nhiều lần, vượt 10 giây hoặc 1 USD. Tail sampling chờ đủ dữ liệu để giữ cả diễn biến trước khi vượt ngưỡng.
+4. Em sẽ tăng DEBUG từ 1% lên 5% cho riêng tính năng cần kiểm tra trong 30 phút và đặt hạn mức theo số sự kiện. Khi gần chạm ngân sách, giảm lấy mẫu INFO của nhóm bình thường khác trước, giữ nguyên các trace bắt buộc và tự động khôi phục tỷ lệ cũ khi hết giờ.
 
 ## Bài 7 · Cut-validation gate
 
