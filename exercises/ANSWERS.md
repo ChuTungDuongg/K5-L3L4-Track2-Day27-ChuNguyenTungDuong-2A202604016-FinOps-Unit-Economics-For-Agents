@@ -56,7 +56,16 @@ Các phép tính dùng bảng giá trong [common/pricing.py](common/pricing.py) 
 
 ## Bài 7 · Cut-validation gate
 
-1. 
-2. 
-3. 
-4. 
+[Kết quả chạy bốn ứng viên](gate_results.txt) dùng baseline riêng của bài 7 (eval 0,920 và 0,00819 USD/ticket). Gate yêu cầu eval từ 0,900, giảm tối đa 0,020, p95 độ trễ tối đa 4.000 ms, p95 TTFT tối đa 800 ms và chi phí phải giảm.
+
+| Ứng viên | USD/ticket đã giải quyết | Eval | p95 độ trễ (ms) | p95 TTFT (ms) | Kết quả | Mã thoát |
+|---|---:|---:|---:|---:|---|---:|
+| Cascade 0,6 | 0,00199 | 0,905 | 3.900 | 700 | **PASS** | 0 |
+| Chỉ Haiku | 0,00049 | 0,818 | 1.900 | 300 | FAIL · `eval_below_min`, `eval_regression` | 1 |
+| Mã đơn trước | 0,00910 | 0,920 | 3.350 | 560 | FAIL · `no_savings` | 1 |
+| Scale-to-zero | 0,00680 | 0,920 | 9.400 | 8.900 | FAIL · `latency_p95`, `ttft_p95` | 1 |
+
+1. **Chỉ Haiku** rẻ nhất, giảm khoảng 94% chi phí. Điểm 0,818 thấp hơn mức tối thiểu và giảm 0,102 so với baseline, vượt xa mức giảm cho phép. Chỉ cascade 0,6 qua cả năm điều kiện.
+2. Em sẽ tắt máy ban đêm và tạm chuyển request đầu sang API đang sẵn sàng trong lúc máy khởi động. Khi model đã sẵn sàng mới chuyển lưu lượng trở lại. Cần đo lại cả hai p95 và cộng phí API vào chi phí sau thay đổi để kiểm tra phần tiết kiệm còn lại.
+3. Mục tiêu của lần thay đổi này là giảm chi phí trên mỗi ticket giải quyết được. Đặt mã đơn trước làm chi phí tăng **11,11%** dù chất lượng và độ trễ giữ nguyên. Nếu chỉ xét SLO thì cấu hình đắt hơn vẫn được triển khai.
+4. Em sẽ chạy `gate.py` trong CI cho từng thay đổi router hoặc cache và kiểm tra lại trên lưu lượng thử trước khi triển khai rộng. Mã thoát 1 chặn triển khai. Chỉ trưởng nhóm phụ trách dịch vụ cùng chủ sở hữu SLO được duyệt ngoại lệ có thời hạn, kèm lý do, người theo dõi và điều kiện quay lui.
