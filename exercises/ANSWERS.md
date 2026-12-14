@@ -42,10 +42,10 @@ Các phép tính dùng bảng giá trong [common/pricing.py](common/pricing.py) 
 
 ## Bài 5 · Semantic-cache trap
 
-1. 
-2. 
-3. 
-4. (tuỳ chọn)
+1. Ở ngưỡng **0,85**, trigram cho 8 lần trúng cache trong 16 cặp, trong đó 7 lần sai. Tỷ lệ sai trên số lần trúng là **7/8 = 87,5%**. Ví dụ, đơn #48213 và #48291 có điểm 0,892. Dùng lại câu trả lời có thể báo nhầm vị trí đơn và làm lộ thông tin khách khác.
+2. Nâng ngưỡng lên **0,95** làm số lần trúng về 0, mất cả câu trả lời đúng. Mức sai 0% lúc này chỉ là quy ước khi không có lượt trúng. Giữ ngưỡng 0,85 và đối chiếu mã vẫn giữ được 1 lượt đúng, loại cả 7 lượt sai.
+3. Hai câu “đã hoàn tiền” và “chưa hoàn tiền” có thể cùng mã đơn. Ngày viết bằng chữ hoặc việc đảo vai trò hai mã cũng không làm đổi tập mã. Cần kiểm tra thêm ý định, phủ định, thời gian và quyền truy cập của người hỏi trước khi dùng lại dữ liệu riêng.
+4. [Thí nghiệm embedding thật](ex05_semantic_cache_trap/compare_embeddings.py) dùng MiniLM đa ngôn ngữ chạy cục bộ. Ở ngưỡng 0,85, số lần trúng đúng tăng từ 1 lên 4, tỷ lệ sai giảm còn **8/12 = 66,7%**, nhưng cả 8 cặp khác đáp án đều bị nhận nhầm. Ngay ở 0,95 vẫn có 6 lần sai. Khi đối chiếu mã ở 0,85, MiniLM giữ 4 lần đúng và không còn lần sai nào trên [16 cặp đã đo](embedding_comparison.csv).
 
 ## Bài 6 · Log sampling
 
