@@ -26,10 +26,12 @@ Các phép tính dùng bảng giá trong [common/pricing.py](common/pricing.py) 
 
 ## Bài 3 · Routing & cascade theo Pareto
 
-1. 
-2. 
-3. 
-4. 
+1. Với [1.000 ticket, seed 42](pareto.csv), ngưỡng **0,6** chuyển 174 ticket lên Sonnet và giải quyết đúng 905 ticket (90,5%). Chi phí mỗi ticket giải quyết được là 0,001994 USD, giảm **75,64%** so với 0,008186 USD khi gọi thẳng Sonnet. Ngưỡng 0,5 chỉ đạt 87,4%.
+2. Khi [tính thêm 1,50 USD mỗi lần chuyển cho người](pareto_human.csv), ngưỡng tốt nhất trong 11 mức là **1,0**. Số ca cần người xử lý giảm từ 95 xuống 17 so với ngưỡng 0,6, tiết kiệm 117 USD tiền công. Chi phí mỗi ticket giải quyết được giảm từ 0,15945 xuống 0,03454 USD.
+3. Khi chỉ tính phí model, duy nhất ngưỡng **1,0** đắt hơn gọi thẳng Sonnet, cao hơn 5% do cả 1.000 ticket đều gọi hai model mà số ca giải quyết vẫn là 983. Khi thêm tiền công, **cả 11 ngưỡng** đều đắt hơn Sonnet trực tiếp (0,03413 USD/ticket), kể cả ngưỡng 1,0.
+4. Trước khi triển khai, em sẽ kiểm tra độ tin cậy của điểm confidence trên ticket thật theo độ khó, tenant và ngôn ngữ. Sau đó chạy thử trên một phần lưu lượng, theo dõi tỷ lệ giải quyết, số ca chuyển cho người, chi phí thực, p95 độ trễ và thời gian tới token đầu tiên (TTFT). Nếu vi phạm SLO thì quay lại cấu hình cũ.
+
+![Chi phí và tỷ lệ giải quyết theo ngưỡng khi chỉ tính phí model](pareto.png)
 
 ## Bài 4 · Prompt caching
 
